@@ -57,7 +57,7 @@ Windows 便携版将这里的 `python` 换成 `..\..\..\python_embeded\python.ex
 
 | 参数 | 用途 |
 | --- | --- |
-| `--endpoint https://hf-mirror.com` | 使用 HF 镜像，revision/hash 不变；GPEN 的 OSS 和 GitHub 地址不变。 |
+| `--endpoint https://hf-mirror.com` | 通过 HF 镜像下载模型文件，包括三个 GPEN 权重，保持相同的 revision 和哈希值。 |
 | `--reuse /path/to/existing/models` | 核验已有文件后建立软链接；可重复指定多个目录，包括 HuBERT 目录。不扫描磁盘，需要软链接权限。 |
 | `--check` | 仅检查，不下载、不修复。 |
 | `--only checkpoint_config` | 按资产 ID 选择清单中的单项。 |
@@ -83,7 +83,7 @@ ComfyUI/models/
 
 **Load Model** 选择 `(root)`；GPEN 节点的 `gpen_repo` 填 **TaoMate-GPEN-source 的绝对路径**，不要填权重目录。已有完整模型目录也可以直接填入 `local_directory`，或通过 ComfyUI 的 `extra_model_paths.yaml` 中 `taomate` / `TaoMate-FVSR` 键配置。
 
-手动下载时，查阅 [assets.json](assets.json) 中各文件的官方地址、固定 revision、保存路径、大小及 SHA256。GPEN 源码固定为 `2c736702983368847fb544d234a22ac7cff25802`。详细规则见 [模型准备](docs/model-setup.md)。
+手动下载时，查阅 [assets.json](assets.json) 中各文件的下载地址、固定 revision、保存路径、大小及 SHA256。GPEN 源码固定为 `2c736702983368847fb544d234a22ac7cff25802`。详细规则见 [模型准备](docs/model-setup.md)。
 
 ## 按 16 GB 预算启动
 

@@ -57,7 +57,7 @@ Useful download options:
 
 | Option | Purpose |
 | --- | --- |
-| `--endpoint https://hf-mirror.com` | Mirror HF assets with unchanged revisions/hashes; GPEN OSS and GitHub URLs are unchanged. |
+| `--endpoint https://hf-mirror.com` | Use a mirror for Hugging Face assets, including the three GPEN weights, with the same revisions and hashes. |
 | `--reuse /path/to/existing/models` | Verify then symlink existing files. Repeat for other directories, including HuBERT. No disk scan. Symlink permission required. |
 | `--check` | Verify only; no download or repair. |
 | `--only checkpoint_config` | Select one asset ID from the manifest. |
@@ -83,7 +83,7 @@ ComfyUI/models/
 
 Select `(root)` in **Load Model**. Set the GPEN node's `gpen_repo` to the **absolute path of TaoMate-GPEN-source**, not the weights directory. Alternatively, set `local_directory` to an existing complete model folder, or use the `taomate` / `TaoMate-FVSR` key in ComfyUI's `extra_model_paths.yaml`.
 
-For manual downloads, [assets.json](assets.json) lists official URLs, exact revisions, destinations, sizes and SHA256 hashes. GPEN source is pinned to `2c736702983368847fb544d234a22ac7cff25802`. More downloader details: [model setup](docs/model-setup.md).
+For manual downloads, [assets.json](assets.json) lists download URLs, exact revisions, destinations, sizes and SHA256 hashes. GPEN source is pinned to `2c736702983368847fb544d234a22ac7cff25802`. More downloader details: [model setup](docs/model-setup.md).
 
 ## Start with a 16 GB budget
 
