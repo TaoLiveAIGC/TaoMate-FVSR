@@ -22,8 +22,8 @@ this project's license does not grant rights to redistribute those weights.
 
 [HuBERT](https://huggingface.co/facebook/hubert-large-ll60k) uses the Hugging Face
 Transformers implementation and the selected model's terms.
-Third-party weights download from their original publishers, not a project
-mirror. Model-weight licenses are separate from source-code licenses. The
+The GPEN-BFR-512, RetinaFace-R50 and ParseNet download links use a
+revision-pinned Hugging Face mirror of the upstream weights. Model-weight licenses are separate from source-code licenses. The
 Taomatefvsr model card and weight license should accompany its release.
 
 The scene pipeline uses YOLOX-L through MMDetection and RTMW-X through MMPose,

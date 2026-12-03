@@ -18,7 +18,7 @@
     "local_path": "hubert"
   },
   "gpen_weights": {
-    "url": "https://public-vigen-video.oss-cn-shanghai.aliyuncs.com/robin/models/GPEN-BFR-512.pth",
+    "url": "https://huggingface.co/camenduru/GPEN/resolve/d5180a955cae99824cfcc21fcdf5236952f5a04f/GPEN-BFR-512.pth",
     "filename": "GPEN-BFR-512.pth",
     "local_path": "GPEN-BFR-512.pth"
   },
@@ -28,12 +28,12 @@
     "local_path": "GPEN-BFR-1024.pth"
   },
   "gpen_detector": {
-    "url": "https://public-vigen-video.oss-cn-shanghai.aliyuncs.com/robin/models/RetinaFace-R50.pth",
+    "url": "https://huggingface.co/camenduru/GPEN/resolve/d5180a955cae99824cfcc21fcdf5236952f5a04f/RetinaFace-R50.pth",
     "filename": "RetinaFace-R50.pth",
     "local_path": "RetinaFace-R50.pth"
   },
   "gpen_parser": {
-    "url": "https://public-vigen-video.oss-cn-shanghai.aliyuncs.com/robin/models/ParseNet-latest.pth",
+    "url": "https://huggingface.co/camenduru/GPEN/resolve/d5180a955cae99824cfcc21fcdf5236952f5a04f/ParseNet-latest.pth",
     "filename": "ParseNet-latest.pth",
     "local_path": "ParseNet-latest.pth"
   }

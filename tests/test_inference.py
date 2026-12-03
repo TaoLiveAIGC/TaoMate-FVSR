@@ -109,15 +109,15 @@ class WeightsTests(unittest.TestCase):
                 self.assertEqual(resolve_asset('checkpoint', path, None, load_sources()), path.resolve())
                 download.assert_not_called()
 
-    def test_official_upstream_sources(self):
+    def test_component_download_sources(self):
         sources = load_sources()
         self.assertEqual(sources['checkpoint']['repo_id'], 'TaoLiveAIGC/TaoMate-FVSR')
         self.assertEqual(sources['checkpoint']['filename'], 'TaoMate-FVSR.safetensors')
         self.assertEqual(sources['checkpoint']['config_filename'], 'config.json')
         for name in ('gpen_weights', 'gpen_detector', 'gpen_parser'):
             spec = sources[name]
-            self.assertEqual(spec['url'], 'https://public-vigen-video.oss-cn-shanghai.aliyuncs.com/'
-                             'robin/models/' + spec['filename'])
+            self.assertEqual(spec['url'], 'https://huggingface.co/camenduru/GPEN/resolve/'
+                             'd5180a955cae99824cfcc21fcdf5236952f5a04f/' + spec['filename'])
             self.assertNotIn('repo_id', spec)
 
     def test_gpen_source_follows_scale(self):

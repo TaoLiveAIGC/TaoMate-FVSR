@@ -195,19 +195,19 @@ included in the package; prepare the DWPose models below for full-scene inputs.
 
 ## Model Downloads
 
-Our checkpoint is hosted on Hugging Face. Third-party assets below link directly
-to their original publishers.
+Our checkpoint is hosted on Hugging Face. GPEN-BFR-512, RetinaFace-R50 and
+ParseNet use a pinned Hugging Face mirror of the original weights.
 
-| Model | Purpose | Official download | Local path |
+| Model | Purpose | Download | Local path |
 |---|---|---|---|
 | TaoMate-FVSR | Audio-conditioned restoration model | [TaoMate-FVSR.safetensors](https://huggingface.co/TaoLiveAIGC/TaoMate-FVSR/resolve/main/TaoMate-FVSR.safetensors) | `models/TaoMate-FVSR.safetensors` |
 | TaoMate-FVSR configuration | Inference settings | [config.json](https://huggingface.co/TaoLiveAIGC/TaoMate-FVSR/resolve/main/config.json) | `models/config.json` |
 | Wan2.2 VAE | Video encoding and decoding | [Wan-AI / Wan2.2 VAE](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/resolve/main/Wan2.2_VAE.pth) | `models/Wan2.2_VAE.pth` |
 | HuBERT Large | Audio features | [facebook/hubert-large-ll60k](https://huggingface.co/facebook/hubert-large-ll60k) | `models/hubert/` |
-| GPEN-BFR-512 | First-frame enhancement for 1× | [GPEN-BFR-512.pth](https://public-vigen-video.oss-cn-shanghai.aliyuncs.com/robin/models/GPEN-BFR-512.pth) | `models/GPEN-BFR-512.pth` |
+| GPEN-BFR-512 | First-frame enhancement for 1× | [GPEN-BFR-512.pth](https://huggingface.co/camenduru/GPEN/resolve/d5180a955cae99824cfcc21fcdf5236952f5a04f/GPEN-BFR-512.pth) | `models/GPEN-BFR-512.pth` |
 | GPEN-BFR-1024 | First-frame enhancement for 2× | [pytorch_model.pt — official GPEN-1024](https://www.modelscope.cn/models/damo/cv_gpen_image-portrait-enhancement-hires/resolve/master/pytorch_model.pt) | `models/GPEN-BFR-1024.pth` |
-| RetinaFace-R50 | GPEN face detection and alignment | [RetinaFace-R50.pth](https://public-vigen-video.oss-cn-shanghai.aliyuncs.com/robin/models/RetinaFace-R50.pth) | `models/RetinaFace-R50.pth` |
-| ParseNet | GPEN face mask | [ParseNet-latest.pth](https://public-vigen-video.oss-cn-shanghai.aliyuncs.com/robin/models/ParseNet-latest.pth) | `models/ParseNet-latest.pth` |
+| RetinaFace-R50 | GPEN face detection and alignment | [RetinaFace-R50.pth](https://huggingface.co/camenduru/GPEN/resolve/d5180a955cae99824cfcc21fcdf5236952f5a04f/RetinaFace-R50.pth) | `models/RetinaFace-R50.pth` |
+| ParseNet | GPEN face mask | [ParseNet-latest.pth](https://huggingface.co/camenduru/GPEN/resolve/d5180a955cae99824cfcc21fcdf5236952f5a04f/ParseNet-latest.pth) | `models/ParseNet-latest.pth` |
 | YOLOX-L | DWPose person detection | [OpenMMLab YOLOX-L](https://download.openmmlab.com/mmdetection/v2.0/yolox/yolox_l_8x8_300e_coco/yolox_l_8x8_300e_coco_20211126_140236-d3bd2b23.pth) | `models/dwpose/` |
 | RTMW-X | DWPose whole-body landmarks | [OpenMMLab RTMW-X](https://download.openmmlab.com/mmpose/v1/projects/rtmw/rtmw-x_simcc-cocktail14_pt-ucoco_270e-384x288-f840f204_20231122.pth) | `models/dwpose/` |
 
@@ -223,9 +223,9 @@ hf download Wan-AI/Wan2.2-TI2V-5B Wan2.2_VAE.pth --local-dir models
 hf download facebook/hubert-large-ll60k \
   config.json preprocessor_config.json pytorch_model.bin --local-dir models/hubert
 
-curl -fL https://public-vigen-video.oss-cn-shanghai.aliyuncs.com/robin/models/RetinaFace-R50.pth \
+curl -fL https://huggingface.co/camenduru/GPEN/resolve/d5180a955cae99824cfcc21fcdf5236952f5a04f/RetinaFace-R50.pth \
   -o models/RetinaFace-R50.pth
-curl -fL https://public-vigen-video.oss-cn-shanghai.aliyuncs.com/robin/models/ParseNet-latest.pth \
+curl -fL https://huggingface.co/camenduru/GPEN/resolve/d5180a955cae99824cfcc21fcdf5236952f5a04f/ParseNet-latest.pth \
   -o models/ParseNet-latest.pth
 ```
 
@@ -235,7 +235,7 @@ Download the GPEN checkpoint matching `--scale` (download both if using both sca
 mkdir -p models
 
 # --scale 1: GPEN-BFR-512
-curl -fL https://public-vigen-video.oss-cn-shanghai.aliyuncs.com/robin/models/GPEN-BFR-512.pth \
+curl -fL https://huggingface.co/camenduru/GPEN/resolve/d5180a955cae99824cfcc21fcdf5236952f5a04f/GPEN-BFR-512.pth \
   -o models/GPEN-BFR-512.pth
 
 # --scale 2: GPEN-BFR-1024, published under the name pytorch_model.pt
@@ -270,8 +270,8 @@ the inference settings; it does not override CLI arguments. Local checkpoints an
 
 Omit `--model-dir` and `--checkpoint` to download our model automatically using
 [`livevsr/model_sources.json`](livevsr/model_sources.json). Wan VAE and HuBERT
-download from their official Hugging Face repositories; GPEN assets use the
-official URLs above. Use `--model-dir models` for the fully local layout, or
+download from their official Hugging Face repositories. GPEN assets use the
+links above. Use `--model-dir models` for the fully local layout, or
 `--offline` for existing local files and caches. A checkpoint with another local
 filename can still be supplied with `--checkpoint /path/to/model.safetensors`.
 The checkpoint includes the audio and reference-conditioning weights; a base
@@ -401,7 +401,7 @@ livevsr/pose.py              YOLOX/RTMW inference adapter
 livevsr/scene.py             Native-frame crop and RGB512 paste orchestration
 livevsr/models/audio_conditioning.py  Temporal audio projection and attention
 livevsr/assets/              Bundled paste mask
-livevsr/model_sources.json   Hugging Face checkpoint and official component URLs
+livevsr/model_sources.json   Hugging Face checkpoint and component download URLs
 docs/inference.md           Advanced settings and scene integration
 tests/                      Unit tests
 ```
