@@ -33,6 +33,7 @@ separately, and input media is supplied locally.
 
 ## News
 
+- **2026-12-12:** 🎉 [TaoMate-RefVSR](https://github.com/TaoLiveAIGC/TaoMate-RefVSR) weights are now available on [Hugging Face](https://huggingface.co/TaoLiveAIGC/TaoMate-RefVSR). Use reference images to upscale full video frames to 2K in two steps. [See the demos](https://taoliveaigc.github.io/TaoMate-RefVSR/#collection).
 - **2026-11-03:** 🎉 Inference code released, including full-scene crop/paste-back, scale-matched GPEN references, and 1× / 2× inference through one entry point.
 - **2026-11-02:** Our [paper](https://arxiv.org/abs/2611.03393) is available on arXiv.
 
